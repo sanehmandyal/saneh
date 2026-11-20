@@ -1,0 +1,23 @@
+# Dependencies
+node_modules/
+
+# Environment files with secrets
+.env
+.env.*
+!.env.example
+
+# Logs
+logs/
+*.log
+
+# Runtime data
+pids/
+*.pid
+*.seed
+*.pid.lock
+
+# OS & Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

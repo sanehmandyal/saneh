@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- Apply saved theme before first paint (light by default) -->
+    <script>
+      try {
+        var t = localStorage.getItem("theme");
+        if (t === "dark") document.documentElement.classList.add("dark");
+      } catch (e) {}
+    </script>
+
+    <!-- ===== SEO: Saneh Mandyal Portfolio ===== -->
+    <title>Saneh Mandyal | Full Stack &amp; MERN Developer</title>
+    <meta name="description" content="Portfolio of Saneh Mandyal, a Full Stack MERN Developer building fast, responsive, and conversion-oriented web applications and commercial platforms." />
+    <meta name="theme-color" content="#090b10" />
+    <link rel="canonical" href="https://sanehmandyal.vercel.app/" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Saneh Mandyal | Full Stack &amp; MERN Developer" />
+    <meta property="og:description" content="Modern, responsive and business-focused websites and full-stack web applications built with the MERN stack." />
+    <meta property="og:url" content="https://sanehmandyal.vercel.app/" />
+    <meta property="og:image" content="https://sanehmandyal.vercel.app/images/og-image.svg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Saneh Mandyal | Full Stack &amp; MERN Developer" />
+    <meta name="twitter:description" content="Modern, responsive and business-focused websites and full-stack web applications built with the MERN stack." />
+    <meta name="twitter:image" content="https://sanehmandyal.vercel.app/images/og-image.svg" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet" />
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>

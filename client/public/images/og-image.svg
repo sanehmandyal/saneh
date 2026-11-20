@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" role="img" aria-label="Saneh Mandyal - MERN &amp; Full Stack Developer">
+  <defs>
+    <linearGradient id="ogBg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#090d16"/>
+      <stop offset="60%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#042f2e"/>
+    </linearGradient>
+    <linearGradient id="tealGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#2dd4bf"/>
+      <stop offset="100%" stop-color="#38bdf8"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1200" height="630" fill="url(#ogBg)"/>
+
+  <!-- Grid overlay -->
+  <g stroke="#334155" stroke-opacity="0.15" stroke-width="1">
+    <line x1="0" y1="100" x2="1200" y2="100"/>
+    <line x1="0" y1="200" x2="1200" y2="200"/>
+    <line x1="0" y1="300" x2="1200" y2="300"/>
+    <line x1="0" y1="400" x2="1200" y2="400"/>
+    <line x1="0" y1="500" x2="1200" y2="500"/>
+    <line x1="200" y1="0" x2="200" y2="630"/>
+    <line x1="400" y1="0" x2="400" y2="630"/>
+    <line x1="600" y1="0" x2="600" y2="630"/>
+    <line x1="800" y1="0" x2="800" y2="630"/>
+    <line x1="1000" y1="0" x2="1000" y2="630"/>
+  </g>
+
+  <!-- Accent glow orb -->
+  <circle cx="1050" cy="180" r="240" fill="#0d9488" fill-opacity="0.18"/>
+
+  <g transform="translate(100, 140)">
+    <!-- Brand / Status Badge -->
+    <rect width="260" height="36" rx="18" fill="#134e4a" fill-opacity="0.5" stroke="#2dd4bf" stroke-opacity="0.4" stroke-width="1.5"/>
+    <circle cx="22" cy="18" r="5" fill="#2dd4bf"/>
+    <text x="38" y="23" font-family="'JetBrains Mono', monospace" font-size="12" font-weight="600" fill="#2dd4bf" letter-spacing="1">PORTFOLIO &amp; SHOWCASE</text>
+
+    <!-- Name Heading -->
+    <text x="0" y="115" font-family="'Manrope', sans-serif" font-size="64" font-weight="800" fill="#ffffff" letter-spacing="-1">Saneh Mandyal</text>
+    
+    <!-- Title Subtitle -->
+    <text x="0" y="175" font-family="'Manrope', sans-serif" font-size="30" font-weight="700" fill="url(#tealGrad)">MERN Stack &amp; Full Stack Developer</text>
+    
+    <!-- Description text -->
+    <text x="0" y="230" font-family="'Inter', sans-serif" font-size="20" fill="#94a3b8">Engineering responsive web platforms, business portals &amp; production REST APIs.</text>
+
+    <!-- Tech Pills -->
+    <g transform="translate(0, 280)" font-family="'JetBrains Mono', monospace" font-size="14">
+      <rect x="0" y="0" width="110" height="40" rx="10" fill="#1e293b" stroke="#334155" stroke-width="1"/>
+      <text x="55" y="25" text-anchor="middle" fill="#e2e8f0">React.js</text>
+
+      <rect x="125" y="0" width="110" height="40" rx="10" fill="#1e293b" stroke="#334155" stroke-width="1"/>
+      <text x="180" y="25" text-anchor="middle" fill="#e2e8f0">Node.js</text>
+
+      <rect x="250" y="0" width="110" height="40" rx="10" fill="#1e293b" stroke="#334155" stroke-width="1"/>
+      <text x="305" y="25" text-anchor="middle" fill="#e2e8f0">Express</text>
+
+      <rect x="375" y="0" width="110" height="40" rx="10" fill="#1e293b" stroke="#334155" stroke-width="1"/>
+      <text x="430" y="25" text-anchor="middle" fill="#e2e8f0">MongoDB</text>
+
+      <rect x="500" y="0" width="140" height="40" rx="10" fill="#1e293b" stroke="#334155" stroke-width="1"/>
+      <text x="570" y="25" text-anchor="middle" fill="#e2e8f0">Tailwind CSS</text>
+    </g>
+
+    <!-- GitHub & Live URL -->
+    <text x="0" y="380" font-family="'JetBrains Mono', monospace" font-size="16" fill="#64748b">github.com/sanehmandyal</text>
+  </g>
+</svg>

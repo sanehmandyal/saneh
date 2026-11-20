@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750" role="img" aria-label="Vista Tour &amp; Travels Mockup">
+  <defs>
+    <linearGradient id="vistaBg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#581c87"/>
+      <stop offset="50%" stop-color="#7e22ce"/>
+      <stop offset="100%" stop-color="#0f172a"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1200" height="750" fill="url(#vistaBg)"/>
+
+  <g transform="translate(60, 40)">
+    <!-- Browser Window -->
+    <rect width="1080" height="670" rx="16" fill="#090d16" stroke="#1e293b" stroke-width="2"/>
+    
+    <!-- Titlebar -->
+    <path d="M 0 16 Q 0 0 16 0 L 1064 0 Q 1080 0 1080 16 L 1080 48 L 0 48 Z" fill="#0f172a"/>
+    <circle cx="28" cy="24" r="6" fill="#ef4444"/>
+    <circle cx="48" cy="24" r="6" fill="#f59e0b"/>
+    <circle cx="68" cy="24" r="6" fill="#10b981"/>
+    
+    <!-- Address -->
+    <rect x="180" y="10" width="720" height="28" rx="14" fill="#020617" stroke="#1e293b" stroke-width="1"/>
+    <text x="540" y="28" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="12" fill="#c084fc">https://vista-tour-travel.vercel.app</text>
+
+    <!-- Nav -->
+    <rect x="0" y="48" width="1080" height="64" fill="#0f172a" stroke="#1e293b" stroke-width="1"/>
+    <text x="40" y="88" font-family="'Manrope', sans-serif" font-size="20" font-weight="800" fill="#f8fafc">VISTA <tspan fill="#c084fc">TOUR &amp; TRAVELS</tspan></text>
+    <g transform="translate(680, 72)" font-family="'Inter', sans-serif" font-size="13" font-weight="500" fill="#94a3b8">
+      <text x="0" y="16">Destinations</text>
+      <text x="110" y="16">Fleet</text>
+      <text x="170" y="16">Contact</text>
+      <rect x="250" y="-4" width="130" height="30" rx="15" fill="#a855f7"/>
+      <text x="315" y="16" text-anchor="middle" fill="#ffffff" font-weight="600">Plan Journey</text>
+    </g>
+
+    <!-- Hero Section -->
+    <g transform="translate(40, 130)">
+      <rect width="1000" height="210" rx="14" fill="#7e22ce" fill-opacity="0.25" stroke="#a855f7" stroke-width="1.5"/>
+      <text x="50" y="55" font-family="'Inter', sans-serif" font-size="12" font-weight="700" fill="#e9d5ff" letter-spacing="2">UNFORGETTABLE SCENIC MOUNTAIN GETAWAYS</text>
+      <text x="50" y="105" font-family="'Manrope', sans-serif" font-size="34" font-weight="800" fill="#ffffff">Breathtaking Himalayas &amp; North India</text>
+      <text x="50" y="140" font-family="'Inter', sans-serif" font-size="14" fill="#cbd5e1">All-inclusive travel itineraries, certified chauffeurs, hotel stays, and customizable adventure routes.</text>
+      
+      <g transform="translate(50, 160)" font-family="'Inter', sans-serif" font-size="12">
+        <rect x="0" y="0" width="150" height="32" rx="16" fill="#581c87" stroke="#a855f7" stroke-width="1"/>
+        <text x="75" y="20" text-anchor="middle" fill="#f3e8ff">🏔️ Leh &amp; Ladakh Tour</text>
+
+        <rect x="165" y="0" width="160" height="32" rx="16" fill="#581c87" stroke="#a855f7" stroke-width="1"/>
+        <text x="245" y="20" text-anchor="middle" fill="#f3e8ff">🌲 Spiti Valley Circuit</text>
+
+        <rect x="340" y="0" width="160" height="32" rx="16" fill="#581c87" stroke="#a855f7" stroke-width="1"/>
+        <text x="420" y="20" text-anchor="middle" fill="#f3e8ff">🛕 Amritsar &amp; Katra</text>
+      </g>
+    </g>
+
+    <!-- Cards Grid -->
+    <g transform="translate(40, 365)">
+      <text x="0" y="20" font-family="'Manrope', sans-serif" font-size="18" font-weight="700" fill="#f8fafc">Handcrafted Mountain Itineraries</text>
+      
+      <g transform="translate(0, 35)">
+        <rect width="315" height="245" rx="12" fill="#0f172a" stroke="#581c87" stroke-width="1.5"/>
+        <rect width="315" height="130" rx="12" fill="#7e22ce" fill-opacity="0.3"/>
+        <text x="25" y="70" font-family="'Manrope', sans-serif" font-size="18" font-weight="800" fill="#ffffff">Spiti Expedition</text>
+        <text x="25" y="95" font-family="'Inter', sans-serif" font-size="12" fill="#e9d5ff">7 Days · 4x4 SUV Journey</text>
+        <text x="25" y="165" font-family="'Inter', sans-serif" font-size="13" fill="#cbd5e1">Kaza, Chandratal Lake, Key Monastery</text>
+        <text x="25" y="205" font-family="'Inter', sans-serif" font-size="12" font-weight="600" fill="#c084fc">From ₹18,500/- →</text>
+      </g>
+
+      <g transform="translate(340, 35)">
+        <rect width="315" height="245" rx="12" fill="#0f172a" stroke="#581c87" stroke-width="1.5"/>
+        <rect width="315" height="130" rx="12" fill="#9333ea" fill-opacity="0.3"/>
+        <text x="25" y="70" font-family="'Manrope', sans-serif" font-size="18" font-weight="800" fill="#ffffff">Shimla Valley</text>
+        <text x="25" y="95" font-family="'Inter', sans-serif" font-size="12" fill="#e9d5ff">3 Days · Luxury Sedan Cab</text>
+        <text x="25" y="165" font-family="'Inter', sans-serif" font-size="13" fill="#cbd5e1">Narkanda, Kufri snow point, Mall Road</text>
+        <text x="25" y="205" font-family="'Inter', sans-serif" font-size="12" font-weight="600" fill="#c084fc">From ₹8,999/- →</text>
+      </g>
+
+      <g transform="translate(680, 35)">
+        <rect width="320" height="245" rx="12" fill="#0f172a" stroke="#581c87" stroke-width="1.5"/>
+        <rect width="320" height="130" rx="12" fill="#a855f7" fill-opacity="0.3"/>
+        <text x="25" y="70" font-family="'Manrope', sans-serif" font-size="18" font-weight="800" fill="#ffffff">Kashmir Paradise</text>
+        <text x="25" y="95" font-family="'Inter', sans-serif" font-size="12" fill="#e9d5ff">6 Days · Houseboat &amp; Gondola</text>
+        <text x="25" y="165" font-family="'Inter', sans-serif" font-size="13" fill="#cbd5e1">Srinagar, Gulmarg, Pahalgam, Sonmarg</text>
+        <text x="25" y="205" font-family="'Inter', sans-serif" font-size="12" font-weight="600" fill="#c084fc">From ₹21,999/- →</text>
+      </g>
+    </g>
+  </g>
+</svg>

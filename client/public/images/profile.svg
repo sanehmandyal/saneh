@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 700" role="img" aria-label="Portrait of Saneh Mandyal">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0b0f17"/>
+      <stop offset="50%" stop-color="#111827"/>
+      <stop offset="100%" stop-color="#0f172a"/>
+    </linearGradient>
+    <linearGradient id="accentGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#2dd4bf"/>
+      <stop offset="100%" stop-color="#0d9488"/>
+    </linearGradient>
+    <linearGradient id="glowGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#2dd4bf" stop-opacity="0.3"/>
+      <stop offset="100%" stop-color="#2dd4bf" stop-opacity="0"/>
+    </linearGradient>
+    <pattern id="gridPattern" width="30" height="30" patternUnits="userSpaceOnUse">
+      <path d="M 30 0 L 0 0 0 30" fill="none" stroke="#334155" stroke-opacity="0.25" stroke-width="1"/>
+    </pattern>
+  </defs>
+
+  <!-- Background -->
+  <rect width="600" height="700" fill="url(#bg)"/>
+  <rect width="600" height="700" fill="url(#gridPattern)"/>
+
+  <!-- Radial Glow Behind Avatar -->
+  <circle cx="300" cy="270" r="180" fill="url(#glowGrad)"/>
+
+  <!-- Stylized Geometric Developer Graphic -->
+  <g transform="translate(300, 260)">
+    <!-- Outer Glow Ring -->
+    <circle cx="0" cy="0" r="125" fill="#134e4a" fill-opacity="0.2" stroke="#2dd4bf" stroke-opacity="0.4" stroke-width="2" stroke-dasharray="6 6"/>
+    
+    <!-- Central Avatar Circle -->
+    <circle cx="0" cy="0" r="105" fill="#090d16" stroke="url(#accentGrad)" stroke-width="3"/>
+    
+    <!-- Stylized Developer Silhouette / Monogram -->
+    <circle cx="0" cy="-25" r="38" fill="url(#accentGrad)"/>
+    <path d="M -60 65 C -60 10, 60 10, 60 65 Z" fill="url(#accentGrad)" opacity="0.9"/>
+    
+    <!-- Monogram Overlay -->
+    <text x="0" y="5" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="28" font-weight="800" fill="#0b0f17" letter-spacing="2">SM</text>
+  </g>
+
+  <!-- Status Chip -->
+  <g transform="translate(300, 420)">
+    <rect x="-115" y="-18" width="230" height="36" rx="18" fill="#1e293b" fill-opacity="0.9" stroke="#334155" stroke-width="1.5"/>
+    <circle cx="-90" cy="0" r="5" fill="#22c55e"/>
+    <circle cx="-90" cy="0" r="8" fill="#22c55e" fill-opacity="0.3"/>
+    <text x="-75" y="5" font-family="'Inter', -apple-system, sans-serif" font-size="13" font-weight="600" fill="#e2e8f0">Available for Projects</text>
+  </g>
+
+  <!-- Name & Title -->
+  <text x="300" y="500" text-anchor="middle" font-family="'Manrope', -apple-system, sans-serif" font-size="34" font-weight="800" fill="#f8fafc" letter-spacing="-0.5">Saneh Mandyal</text>
+  
+  <text x="300" y="535" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="15" font-weight="500" fill="#2dd4bf" letter-spacing="1">MERN &amp; FULL STACK DEVELOPER</text>
+
+  <!-- Terminal Style Code Snippet at bottom -->
+  <g transform="translate(100, 580)">
+    <rect width="400" height="70" rx="12" fill="#0b0e14" fill-opacity="0.8" stroke="#1e293b" stroke-width="1"/>
+    <!-- Terminal dots -->
+    <circle cx="22" cy="20" r="4" fill="#ef4444" opacity="0.8"/>
+    <circle cx="36" cy="20" r="4" fill="#f59e0b" opacity="0.8"/>
+    <circle cx="50" cy="20" r="4" fill="#10b981" opacity="0.8"/>
+    <text x="70" y="24" font-family="'JetBrains Mono', monospace" font-size="11" fill="#64748b">stack.config.js</text>
+    <text x="22" y="50" font-family="'JetBrains Mono', monospace" font-size="12" fill="#94a3b8"><tspan fill="#38bdf8">export const</tspan> stack = [<tspan fill="#2dd4bf">'React'</tspan>, <tspan fill="#2dd4bf">'Node'</tspan>, <tspan fill="#2dd4bf">'MongoDB'</tspan>];</text>
+  </g>
+</svg>

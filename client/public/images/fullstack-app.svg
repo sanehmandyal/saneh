@@ -1,0 +1,124 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750" role="img" aria-label="AI Resume Builder Mockup">
+  <defs>
+    <linearGradient id="aiBg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#78350f"/>
+      <stop offset="50%" stop-color="#b45309"/>
+      <stop offset="100%" stop-color="#0f172a"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1200" height="750" fill="url(#aiBg)"/>
+
+  <g transform="translate(60, 40)">
+    <!-- Browser Window -->
+    <rect width="1080" height="670" rx="16" fill="#090d16" stroke="#1e293b" stroke-width="2"/>
+    
+    <!-- Titlebar -->
+    <path d="M 0 16 Q 0 0 16 0 L 1064 0 Q 1080 0 1080 16 L 1080 48 L 0 48 Z" fill="#0f172a"/>
+    <circle cx="28" cy="24" r="6" fill="#ef4444"/>
+    <circle cx="48" cy="24" r="6" fill="#f59e0b"/>
+    <circle cx="68" cy="24" r="6" fill="#10b981"/>
+    
+    <!-- Address -->
+    <rect x="180" y="10" width="720" height="28" rx="14" fill="#020617" stroke="#1e293b" stroke-width="1"/>
+    <text x="540" y="28" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="12" fill="#fbbf24">https://ai-resume-builder-theta-rust.vercel.app</text>
+
+    <!-- Nav -->
+    <rect x="0" y="48" width="1080" height="60" fill="#0f172a" stroke="#1e293b" stroke-width="1"/>
+    <text x="40" y="85" font-family="'Manrope', sans-serif" font-size="20" font-weight="800" fill="#f8fafc">AI <tspan fill="#fbbf24">RESUME BUILDER</tspan></text>
+    <g transform="translate(640, 68)" font-family="'Inter', sans-serif" font-size="13" font-weight="500" fill="#94a3b8">
+      <rect x="0" y="0" width="120" height="34" rx="8" fill="#1e293b" stroke="#334155" stroke-width="1"/>
+      <text x="60" y="22" text-anchor="middle" fill="#f8fafc">Select Theme</text>
+      <rect x="135" y="0" width="130" height="34" rx="8" fill="#f59e0b"/>
+      <text x="200" y="22" text-anchor="middle" fill="#000000" font-weight="700">Export PDF 📥</text>
+      <rect x="280" y="0" width="140" height="34" rx="8" fill="#1e293b" stroke="#334155" stroke-width="1"/>
+      <text x="350" y="22" text-anchor="middle" fill="#34d399">ATS Score: 96%</text>
+    </g>
+
+    <!-- Split Screen: Form Editor (Left) & Live Preview (Right) -->
+    <!-- Left Column: Editor Controls -->
+    <g transform="translate(35, 130)">
+      <rect width="480" height="510" rx="12" fill="#0b0f19" stroke="#1e293b" stroke-width="1.5"/>
+      <text x="25" y="40" font-family="'Manrope', sans-serif" font-size="17" font-weight="700" fill="#f8fafc">Resume Sections</text>
+      
+      <!-- Section 1: Personal Info -->
+      <g transform="translate(25, 60)">
+        <rect width="430" height="95" rx="8" fill="#1e293b" fill-opacity="0.5" stroke="#334155" stroke-width="1"/>
+        <text x="20" y="25" font-family="'Inter', sans-serif" font-size="12" font-weight="600" fill="#fbbf24">1. Personal Information</text>
+        <rect x="20" y="38" width="180" height="34" rx="6" fill="#0f172a" stroke="#475569" stroke-width="1"/>
+        <text x="30" y="60" font-family="'Inter', sans-serif" font-size="12" fill="#cbd5e1">Saneh Mandyal</text>
+        <rect x="215" y="38" width="195" height="34" rx="6" fill="#0f172a" stroke="#475569" stroke-width="1"/>
+        <text x="225" y="60" font-family="'Inter', sans-serif" font-size="12" fill="#cbd5e1">Full Stack Developer</text>
+      </g>
+
+      <!-- Section 2: Experience -->
+      <g transform="translate(25, 170)">
+        <rect width="430" height="110" rx="8" fill="#1e293b" fill-opacity="0.5" stroke="#334155" stroke-width="1"/>
+        <text x="20" y="25" font-family="'Inter', sans-serif" font-size="12" font-weight="600" fill="#fbbf24">2. Professional Experience</text>
+        <rect x="20" y="38" width="390" height="30" rx="6" fill="#0f172a" stroke="#475569" stroke-width="1"/>
+        <text x="30" y="58" font-family="'Inter', sans-serif" font-size="12" fill="#cbd5e1">Freelance Full Stack Web Developer</text>
+        <rect x="20" y="74" width="390" height="24" rx="4" fill="#0f172a" stroke="#334155" stroke-width="1"/>
+        <text x="30" y="90" font-family="'Inter', sans-serif" font-size="11" fill="#94a3b8">Built 15+ production applications using MERN stack...</text>
+      </g>
+
+      <!-- Section 3: Skills & Tech -->
+      <g transform="translate(25, 295)">
+        <rect width="430" height="90" rx="8" fill="#1e293b" fill-opacity="0.5" stroke="#334155" stroke-width="1"/>
+        <text x="20" y="25" font-family="'Inter', sans-serif" font-size="12" font-weight="600" fill="#fbbf24">3. Technical Skills</text>
+        <g transform="translate(20, 42)" font-family="'JetBrains Mono', monospace" font-size="11">
+          <rect x="0" y="0" width="70" height="26" rx="6" fill="#0f172a" stroke="#f59e0b" stroke-width="1"/>
+          <text x="35" y="17" text-anchor="middle" fill="#fbbf24">React</text>
+          
+          <rect x="80" y="0" width="80" height="26" rx="6" fill="#0f172a" stroke="#f59e0b" stroke-width="1"/>
+          <text x="120" y="17" text-anchor="middle" fill="#fbbf24">Node.js</text>
+
+          <rect x="170" y="0" width="80" height="26" rx="6" fill="#0f172a" stroke="#f59e0b" stroke-width="1"/>
+          <text x="210" y="17" text-anchor="middle" fill="#fbbf24">MongoDB</text>
+
+          <rect x="260" y="0" width="80" height="26" rx="6" fill="#0f172a" stroke="#f59e0b" stroke-width="1"/>
+          <text x="300" y="17" text-anchor="middle" fill="#fbbf24">Express</text>
+        </g>
+      </g>
+
+      <!-- AI Assistant Suggestion Button -->
+      <g transform="translate(25, 410)">
+        <rect width="430" height="60" rx="10" fill="#78350f" fill-opacity="0.3" stroke="#d97706" stroke-width="1.5"/>
+        <text x="20" y="26" font-family="'Inter', sans-serif" font-size="12" font-weight="700" fill="#fde68a">✨ AI Bullet-point Enhancement</text>
+        <text x="20" y="46" font-family="'Inter', sans-serif" font-size="11" fill="#fcd34d">Automatically optimize phrasing for maximum ATS parseability</text>
+      </g>
+    </g>
+
+    <!-- Right Column: Live A4 Document Preview Sheet -->
+    <g transform="translate(545, 130)">
+      <rect width="500" height="510" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+      
+      <!-- Resume Header in Paper -->
+      <g transform="translate(40, 45)">
+        <text x="0" y="0" font-family="'Manrope', sans-serif" font-size="22" font-weight="800" fill="#0f172a">Saneh Mandyal</text>
+        <text x="0" y="20" font-family="'Inter', sans-serif" font-size="12" font-weight="600" fill="#d97706">MERN STACK &amp; FULL STACK DEVELOPER</text>
+        <text x="0" y="38" font-family="'Inter', sans-serif" font-size="10" fill="#64748b">sanehmandyal@gmail.com · github.com/sanehmandyal · India</text>
+        <path d="M 0 50 L 420 50" stroke="#0f172a" stroke-width="1.5"/>
+      </g>
+
+      <!-- Resume Sections in Paper -->
+      <g transform="translate(40, 120)" font-family="'Inter', sans-serif">
+        <text x="0" y="0" font-size="11" font-weight="800" fill="#0f172a" letter-spacing="1">EXPERIENCE SUMMARY</text>
+        <text x="0" y="18" font-size="10" fill="#334155">Full Stack Web Developer | 2024 – Present</text>
+        <text x="0" y="32" font-size="9" fill="#64748b">• Architected and deployed 15+ production React &amp; Express applications.</text>
+        <text x="0" y="46" font-size="9" fill="#64748b">• Designed RESTful APIs handling booking inquiries with MongoDB.</text>
+        
+        <text x="0" y="75" font-size="11" font-weight="800" fill="#0f172a" letter-spacing="1">SELECTED PROJECTS</text>
+        <text x="0" y="93" font-size="10" font-weight="600" fill="#0f172a">Ranjit Tour &amp; Travels · MERN Platform</text>
+        <text x="0" y="106" font-size="9" fill="#64748b">Dynamic tour booking engine with multi-vehicle rental options.</text>
+        
+        <text x="0" y="126" font-size="10" font-weight="600" fill="#0f172a">AS Cleaning Services · Service Portal</text>
+        <text x="0" y="139" font-size="9" fill="#64748b">Interactive quote calculation workflow and responsive client booking.</text>
+
+        <text x="0" y="168" font-size="11" font-weight="800" fill="#0f172a" letter-spacing="1">TECHNICAL SKILLS</text>
+        <text x="0" y="186" font-size="9" fill="#334155"><tspan font-weight="600">Frontend:</tspan> React.js, JavaScript, Tailwind CSS, HTML5, Responsive UI</text>
+        <text x="0" y="200" font-size="9" fill="#334155"><tspan font-weight="600">Backend:</tspan> Node.js, Express.js, RESTful Architecture, API Security</text>
+        <text x="0" y="214" font-size="9" fill="#334155"><tspan font-weight="600">Database &amp; Tools:</tspan> MongoDB, Git, GitHub, Postman, Vercel</text>
+      </g>
+    </g>
+  </g>
+</svg>

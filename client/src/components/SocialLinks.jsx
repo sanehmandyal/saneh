@@ -1,0 +1,46 @@
+import portfolioData from "../data/portfolioData";
+import { socialIcons } from "../utils/icons";
+import { isRealLink } from "../utils/links";
+
+const labels = {
+  github: "GitHub",
+  linkedin: "LinkedIn",
+  whatsapp: "WhatsApp",
+  gmail: "Gmail",
+  instagram: "Instagram",
+  twitter: "X (Twitter)",
+};
+
+export default function SocialLinks({ className = "" }) {
+  const { social } = portfolioData;
+  return (
+    <ul className={`flex items-center gap-2 ${className}`}>
+      {Object.entries(social).filter(([, url]) => url).map(([key, url]) => {
+        const Icon = socialIcons[key];
+        if (!Icon) return null;
+        const ok = isRealLink(url);
+        const isExternal = url.startsWith("http");
+        const cls = "grid h-10 w-10 place-items-center rounded-lg border border-line bg-surface/60 text-muted transition hover:-translate-y-0.5 hover:border-accent/60 hover:text-accent";
+        return (
+          <li key={key}>
+            {ok ? (
+              <a
+                href={url}
+                target={isExternal ? "_blank" : undefined}
+                rel={isExternal ? "noopener noreferrer" : undefined}
+                aria-label={labels[key] || key}
+                className={cls}
+              >
+                <Icon className="h-4 w-4" />
+              </a>
+            ) : (
+              <span aria-label={`${labels[key] || key} (link not set)`} title="Add this link in portfolioData.js" className={`${cls} opacity-50`}>
+                <Icon className="h-4 w-4" />
+              </span>
+            )}
+          </li>
+        );
+      })}
+    </ul>
+  );
+}

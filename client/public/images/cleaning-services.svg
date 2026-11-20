@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750" role="img" aria-label="AS Cleaning Services Mockup">
+  <defs>
+    <linearGradient id="cleanBg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#1e1b4b"/>
+      <stop offset="50%" stop-color="#312e81"/>
+      <stop offset="100%" stop-color="#0f172a"/>
+    </linearGradient>
+    <linearGradient id="cardGradClean" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1e293b" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#0f172a" stop-opacity="0.95"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1200" height="750" fill="url(#cleanBg)"/>
+
+  <g transform="translate(60, 40)">
+    <!-- Browser Window -->
+    <rect width="1080" height="670" rx="16" fill="#090d16" stroke="#1e293b" stroke-width="2"/>
+    
+    <!-- Titlebar -->
+    <path d="M 0 16 Q 0 0 16 0 L 1064 0 Q 1080 0 1080 16 L 1080 48 L 0 48 Z" fill="#0f172a"/>
+    <circle cx="28" cy="24" r="6" fill="#ef4444"/>
+    <circle cx="48" cy="24" r="6" fill="#f59e0b"/>
+    <circle cx="68" cy="24" r="6" fill="#10b981"/>
+    
+    <!-- Address -->
+    <rect x="180" y="10" width="720" height="28" rx="14" fill="#020617" stroke="#1e293b" stroke-width="1"/>
+    <text x="540" y="28" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="12" fill="#818cf8">https://as-cleaning-services.vercel.app</text>
+
+    <!-- Nav -->
+    <rect x="0" y="48" width="1080" height="64" fill="#0f172a" stroke="#1e293b" stroke-width="1"/>
+    <text x="40" y="88" font-family="'Manrope', sans-serif" font-size="20" font-weight="800" fill="#f8fafc">AS <tspan fill="#818cf8">CLEANING SERVICES</tspan></text>
+    <g transform="translate(700, 72)" font-family="'Inter', sans-serif" font-size="13" font-weight="500" fill="#94a3b8">
+      <text x="0" y="16">Services</text>
+      <text x="75" y="16">Pricing</text>
+      <text x="145" y="16">Reviews</text>
+      <rect x="220" y="-4" width="120" height="30" rx="15" fill="#6366f1"/>
+      <text x="280" y="16" text-anchor="middle" fill="#ffffff" font-weight="600">Get a Quote</text>
+    </g>
+
+    <!-- Hero Section -->
+    <g transform="translate(40, 130)">
+      <rect width="1000" height="210" rx="14" fill="#4338ca" fill-opacity="0.2" stroke="#6366f1" stroke-width="1.5"/>
+      <text x="50" y="55" font-family="'Inter', sans-serif" font-size="12" font-weight="700" fill="#a5b4fc" letter-spacing="2">COMMERCIAL &amp; RESIDENTIAL CLEANING</text>
+      <text x="50" y="105" font-family="'Manrope', sans-serif" font-size="34" font-weight="800" fill="#ffffff">Spotless Spaces, Reliable Sanitization</text>
+      <text x="50" y="140" font-family="'Inter', sans-serif" font-size="14" fill="#cbd5e1">Professional deep cleaning, sofa &amp; carpet shampooing, and post-construction sanitization.</text>
+      
+      <!-- Stats pills -->
+      <g transform="translate(50, 160)" font-family="'Inter', sans-serif" font-size="12">
+        <rect x="0" y="0" width="140" height="32" rx="16" fill="#1e1b4b" stroke="#6366f1" stroke-width="1"/>
+        <text x="70" y="20" text-anchor="middle" fill="#c7d2fe">⭐ 4.9/5 Rating</text>
+
+        <rect x="155" y="0" width="160" height="32" rx="16" fill="#1e1b4b" stroke="#6366f1" stroke-width="1"/>
+        <text x="235" y="20" text-anchor="middle" fill="#c7d2fe">🛡️ 100% Guaranteed</text>
+
+        <rect x="330" y="0" width="160" height="32" rx="16" fill="#1e1b4b" stroke="#6366f1" stroke-width="1"/>
+        <text x="410" y="20" text-anchor="middle" fill="#c7d2fe">⚡ Eco-Friendly Pro</text>
+      </g>
+    </g>
+
+    <!-- Service Tiers Grid -->
+    <g transform="translate(40, 365)">
+      <text x="0" y="20" font-family="'Manrope', sans-serif" font-size="18" font-weight="700" fill="#f8fafc">Our Professional Cleaning Solutions</text>
+      
+      <!-- Tier 1: Home Deep Cleaning -->
+      <g transform="translate(0, 35)">
+        <rect width="315" height="245" rx="12" fill="url(#cardGradClean)" stroke="#312e81" stroke-width="1.5"/>
+        <text x="25" y="45" font-family="'Manrope', sans-serif" font-size="18" font-weight="800" fill="#ffffff">Home Deep Cleaning</text>
+        <text x="25" y="70" font-family="'Inter', sans-serif" font-size="12" fill="#a5b4fc">Kitchen, Bathrooms, Living Areas</text>
+        <path d="M 25 88 L 290 88" stroke="#334155" stroke-width="1"/>
+        <text x="25" y="115" font-family="'Inter', sans-serif" font-size="13" fill="#cbd5e1">✓ Degreasing &amp; scrub cleaning</text>
+        <text x="25" y="140" font-family="'Inter', sans-serif" font-size="13" fill="#cbd5e1">✓ Steam sanitization of tile grout</text>
+        <text x="25" y="165" font-family="'Inter', sans-serif" font-size="13" fill="#cbd5e1">✓ High-touch points disinfection</text>
+        <rect x="25" y="190" width="265" height="36" rx="18" fill="#6366f1"/>
+        <text x="157" y="213" text-anchor="middle" font-family="'Inter', sans-serif" font-size="13" font-weight="600" fill="#ffffff">Book Service</text>
+      </g>
+
+      <!-- Tier 2: Sofa & Carpet Shampooing -->
+      <g transform="translate(340, 35)">
+        <rect width="315" height="245" rx="12" fill="url(#cardGradClean)" stroke="#312e81" stroke-width="1.5"/>
+        <text x="25" y="45" font-family="'Manrope', sans-serif" font-size="18" font-weight="800" fill="#ffffff">Sofa &amp; Upholstery</text>
+        <text x="25" y="70" font-family="'Inter', sans-serif" font-size="12" fill="#a5b4fc">Deep Foam Extraction</text>
+        <path d="M 25 88 L 290 88" stroke="#334155" stroke-width="1"/>
+        <text x="25" y="115" font-family="'Inter', sans-serif" font-size="13" fill="#cbd5e1">✓ Stain removal &amp; deodorization</text>
+        <text x="25" y="140" font-family="'Inter', sans-serif" font-size="13" fill="#cbd5e1">✓ Fabric-safe chemical treatment</text>
+        <text x="25" y="165" font-family="'Inter', sans-serif" font-size="13" fill="#cbd5e1">✓ Rapid moisture drying process</text>
+        <rect x="25" y="190" width="265" height="36" rx="18" fill="#6366f1"/>
+        <text x="157" y="213" text-anchor="middle" font-family="'Inter', sans-serif" font-size="13" font-weight="600" fill="#ffffff">Book Service</text>
+      </g>
+
+      <!-- Tier 3: Commercial & Office Cleaning -->
+      <g transform="translate(680, 35)">
+        <rect width="320" height="245" rx="12" fill="url(#cardGradClean)" stroke="#312e81" stroke-width="1.5"/>
+        <text x="25" y="45" font-family="'Manrope', sans-serif" font-size="18" font-weight="800" fill="#ffffff">Commercial &amp; Offices</text>
+        <text x="25" y="70" font-family="'Inter', sans-serif" font-size="12" fill="#a5b4fc">Corporate Facility Sanitization</text>
+        <path d="M 25 88 L 290 88" stroke="#334155" stroke-width="1"/>
+        <text x="25" y="115" font-family="'Inter', sans-serif" font-size="13" fill="#cbd5e1">✓ Daily &amp; weekly contract options</text>
+        <text x="25" y="140" font-family="'Inter', sans-serif" font-size="13" fill="#cbd5e1">✓ Floor buffing and window wash</text>
+        <text x="25" y="165" font-family="'Inter', sans-serif" font-size="13" fill="#cbd5e1">✓ Certified professional staff</text>
+        <rect x="25" y="190" width="270" height="36" rx="18" fill="#6366f1"/>
+        <text x="160" y="213" text-anchor="middle" font-family="'Inter', sans-serif" font-size="13" font-weight="600" fill="#ffffff">Request Corporate Quote</text>
+      </g>
+    </g>
+  </g>
+</svg>
