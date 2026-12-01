@@ -10,7 +10,7 @@ const portfolioData = {
     title: "Saneh Mandyal | MERN Stack Developer",
     description:
       "Personal portfolio of Saneh Mandyal, a MERN Stack Developer building responsive websites and full-stack web applications.",
-    url: "https://sanehmandyal.vercel.app",
+    url: "https://saneh-delta.vercel.app",
   },
 
   // ===============================

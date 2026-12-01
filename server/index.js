@@ -11,10 +11,18 @@ const app = express();
 const PORT = process.env.PORT || 5000;
 const IS_PROD = process.env.NODE_ENV === "production";
 
-// Parse allowed origins
-const allowedOrigins = (process.env.CLIENT_ORIGIN || "http://localhost:5173,http://localhost:3000,http://127.0.0.1:5173")
+// Parse allowed origins (never wildcard all *.vercel.app domains)
+const envOrigins = (process.env.CLIENT_ORIGIN || "")
   .split(",")
-  .map((s) => s.trim().replace(/\/$/, ""));
+  .map((s) => s.trim().replace(/\/$/, ""))
+  .filter(Boolean);
+
+const defaultOrigins = [
+  "https://saneh-delta.vercel.app",
+  ...(!IS_PROD ? ["http://localhost:5173", "http://localhost:3000", "http://127.0.0.1:5173"] : []),
+];
+
+const allowedOrigins = Array.from(new Set([...envOrigins, ...defaultOrigins]));
 
 // Trust front-facing proxies (Render / Vercel / Nginx) for accurate client IP rate limiting
 app.set("trust proxy", 1);
@@ -45,8 +53,8 @@ app.use(
     origin: (origin, callback) => {
       // Allow requests with no origin (like mobile apps, curl, or same-origin)
       if (!origin) return callback(null, true);
-      const isAllowed = allowedOrigins.some((o) => origin === o || origin.endsWith(".vercel.app"));
-      if (isAllowed) {
+      const normalizedOrigin = origin.replace(/\/$/, "");
+      if (allowedOrigins.includes(normalizedOrigin)) {
         return callback(null, true);
       }
       return callback(new Error("CORS policy violation: origin not allowed."), false);

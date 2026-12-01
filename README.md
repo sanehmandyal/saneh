@@ -47,7 +47,7 @@ The development server opens on `http://localhost:5173`.
 - `PORT`: Server port (default: `5000`)
 - `NODE_ENV`: Runtime environment (`development` or `production`)
 - `MONGODB_URI`: MongoDB connection string
-- `CLIENT_ORIGIN`: Allowed frontend origins for CORS (e.g., `https://sanehmandyal.vercel.app`)
+- `CLIENT_ORIGIN`: Allowed frontend origins for CORS (e.g., `https://saneh-delta.vercel.app`)
 - `JWT_SECRET`: Secret key for signing admin authentication tokens
 - `ADMIN_USERNAME`: Admin login username
 - `ADMIN_PASSWORD_HASH`: Bcrypt hash for admin authentication

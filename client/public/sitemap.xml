@@ -1,10 +1,23 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://sanehmandyal.vercel.app/</loc><priority>1.0</priority></url>
-  <url><loc>https://sanehmandyal.vercel.app/projects/ranjit-tour-travels</loc><priority>0.8</priority></url>
-  <url><loc>https://sanehmandyal.vercel.app/projects/as-cleaning-services</loc><priority>0.8</priority></url>
-  <url><loc>https://sanehmandyal.vercel.app/projects/ai-resume-builder</loc><priority>0.8</priority></url>
-  <url><loc>https://sanehmandyal.vercel.app/projects/hospital-management-system</loc><priority>0.8</priority></url>
-  <url><loc>https://sanehmandyal.vercel.app/projects/noor-tattoo-studio</loc><priority>0.8</priority></url>
-  <url><loc>https://sanehmandyal.vercel.app/projects/vista-tour-travel</loc><priority>0.8</priority></url>
+  <url><loc>https://saneh-delta.vercel.app/</loc><priority>1.0</priority></url>
+  <url><loc>https://saneh-delta.vercel.app/projects/institute-management-system</loc><priority>0.8</priority></url>
+  <url><loc>https://saneh-delta.vercel.app/projects/ai-resume-builder</loc><priority>0.8</priority></url>
+  <url><loc>https://saneh-delta.vercel.app/projects/ranjit-tour-travels</loc><priority>0.8</priority></url>
+  <url><loc>https://saneh-delta.vercel.app/projects/as-cleaning-services</loc><priority>0.8</priority></url>
+  <url><loc>https://saneh-delta.vercel.app/projects/vista-tour-travel</loc><priority>0.8</priority></url>
+  <url><loc>https://saneh-delta.vercel.app/projects/noor-tattoo-studio</loc><priority>0.8</priority></url>
+  <url><loc>https://saneh-delta.vercel.app/projects/ajay-tour-travel</loc><priority>0.8</priority></url>
+  <url><loc>https://saneh-delta.vercel.app/projects/thakur-tour-travels</loc><priority>0.8</priority></url>
+  <url><loc>https://saneh-delta.vercel.app/projects/rana-tour-travels</loc><priority>0.8</priority></url>
+  <url><loc>https://saneh-delta.vercel.app/projects/vinod-travel</loc><priority>0.8</priority></url>
+  <url><loc>https://saneh-delta.vercel.app/projects/baglamukhi-tour-travels</loc><priority>0.8</priority></url>
+  <url><loc>https://saneh-delta.vercel.app/projects/professional-glass-cleaning</loc><priority>0.8</priority></url>
+  <url><loc>https://saneh-delta.vercel.app/projects/ak-ro-cleaning</loc><priority>0.8</priority></url>
+  <url><loc>https://saneh-delta.vercel.app/projects/hospital-management-system</loc><priority>0.8</priority></url>
+  <url><loc>https://saneh-delta.vercel.app/projects/rs-stack</loc><priority>0.8</priority></url>
+  <url><loc>https://saneh-delta.vercel.app/projects/quiz-platform</loc><priority>0.8</priority></url>
+  <url><loc>https://saneh-delta.vercel.app/projects/student-result-management-system</loc><priority>0.8</priority></url>
+  <url><loc>https://saneh-delta.vercel.app/privacy-policy</loc><priority>0.4</priority></url>
+  <url><loc>https://saneh-delta.vercel.app/terms-and-conditions</loc><priority>0.4</priority></url>
 </urlset>
