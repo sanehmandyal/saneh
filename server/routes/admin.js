@@ -7,8 +7,6 @@ import Contact from "../models/Contact.js";
 import { verifyAdmin } from "../middleware/auth.js";
 
 const router = Router();
-const JWT_SECRET = process.env.JWT_SECRET || "portfolio-admin-secret-key-change-me";
-const ADMIN_USER = process.env.ADMIN_USERNAME || "admin";
 
 // Hardened brute-force limiter: 5 attempts per 15 minutes
 const loginLimiter = rateLimit({
@@ -21,6 +19,14 @@ const loginLimiter = rateLimit({
 
 // POST /api/admin/login
 router.post("/login", loginLimiter, async (req, res) => {
+  const jwtSecret = process.env.JWT_SECRET;
+  const adminUser = process.env.ADMIN_USERNAME;
+  const storedHash = process.env.ADMIN_PASSWORD_HASH;
+
+  if (!jwtSecret || !adminUser || !storedHash) {
+    return res.status(503).json({ message: "Admin authentication is not configured." });
+  }
+
   const { username, password } = req.body || {};
 
   if (!username || typeof username !== "string" || !password || typeof password !== "string") {
@@ -28,26 +34,16 @@ router.post("/login", loginLimiter, async (req, res) => {
   }
 
   // Compare username safely
-  if (username.trim() !== ADMIN_USER) {
+  if (username.trim() !== adminUser) {
     return res.status(401).json({ message: "Invalid credentials." });
   }
 
-  const storedHash = process.env.ADMIN_PASSWORD_HASH;
-  let isValid = false;
-
-  if (storedHash) {
-    isValid = await bcrypt.compare(password, storedHash);
-  } else {
-    // If no custom hash set, fallback to env password or initial setup password
-    const plainAdminPass = process.env.ADMIN_PASSWORD || "admin12345";
-    isValid = password === plainAdminPass;
-  }
-
+  const isValid = await bcrypt.compare(password, storedHash);
   if (!isValid) {
     return res.status(401).json({ message: "Invalid credentials." });
   }
 
-  const token = jwt.sign({ username: ADMIN_USER, role: "admin" }, JWT_SECRET, {
+  const token = jwt.sign({ username: adminUser, role: "admin" }, jwtSecret, {
     expiresIn: "24h",
   });
 
