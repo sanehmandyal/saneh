@@ -9,6 +9,31 @@ export const githubUsername = (v) => {
   return m ? m[1] : "";
 };
 
+// Opens native Mail/Gmail app on mobile, or Gmail web compose directly on desktop
+export function getEmailHref(email, subject = "", body = "") {
+  if (isPlaceholder(email)) return "";
+  const isMobile =
+    typeof navigator !== "undefined" &&
+    /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+
+  if (isMobile) {
+    const params = new URLSearchParams();
+    if (subject) params.set("subject", subject);
+    if (body) params.set("body", body);
+    const qs = params.toString();
+    return `mailto:${email}${qs ? `?${qs}` : ""}`;
+  }
+
+  const params = new URLSearchParams({
+    view: "cm",
+    fs: "1",
+    to: email,
+  });
+  if (subject) params.set("su", subject);
+  if (body) params.set("body", body);
+  return `https://mail.google.com/mail/?${params.toString()}`;
+}
+
 export const NAV_LINKS = [
   { id: "home", label: "Home" },
   { id: "about", label: "About" },

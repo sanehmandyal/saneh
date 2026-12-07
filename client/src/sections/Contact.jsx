@@ -2,7 +2,7 @@ import { LuMapPin, LuPhone, LuExternalLink } from "react-icons/lu";
 import { FaGithub, FaLinkedinIn, FaWhatsapp } from "react-icons/fa6";
 import { SiGmail } from "react-icons/si";
 import portfolioData from "../data/portfolioData";
-import { isPlaceholder } from "../utils/links";
+import { getEmailHref, isPlaceholder } from "../utils/links";
 import SocialLinks from "../components/SocialLinks";
 import ContactForm from "../components/ContactForm";
 
@@ -43,7 +43,7 @@ function Row({ icon: Icon, iconClass = "bg-accent/10 text-accent", label, value,
 export default function Contact() {
   const { contact, personal, social } = portfolioData;
 
-  const mailHref = personal.mailHref || `mailto:${personal.email}`;
+  const emailHref = getEmailHref(personal.email);
   const whatsappHref =
     personal.whatsapp ||
     "https://wa.me/919805340997?text=Hi%20Saneh%2C%20I%20saw%20your%20portfolio%20and%20would%20like%20to%20connect!";
@@ -62,15 +62,6 @@ export default function Contact() {
 
           <div className="mt-8 space-y-3">
             <Row
-              icon={SiGmail}
-              iconClass="bg-red-500/10 text-red-600 dark:text-red-400"
-              label="Email"
-              value={personal.email}
-              href={mailHref}
-              action={<LuExternalLink aria-hidden="true" className="h-3.5 w-3.5 shrink-0 text-muted" />}
-            />
-
-            <Row
               icon={FaWhatsapp}
               iconClass="bg-emerald-500/10 text-emerald-600 dark:text-emerald-400"
               label="WhatsApp"
@@ -78,7 +69,7 @@ export default function Contact() {
               href={whatsappHref}
               action={
                 <span className="flex shrink-0 items-center gap-1 text-xs font-semibold text-emerald-600 dark:text-emerald-400">
-                  Chat <LuExternalLink aria-hidden="true" className="h-3 w-3" />
+                  Message <LuExternalLink aria-hidden="true" className="h-3 w-3" />
                 </span>
               }
             />
@@ -87,11 +78,20 @@ export default function Contact() {
               <Row
                 icon={LuPhone}
                 iconClass="bg-accent/10 text-accent"
-                label="Phone"
+                label="Phone Call"
                 value={personal.phone}
                 href={`tel:${personal.phone.replace(/\s/g, "")}`}
               />
             )}
+
+            <Row
+              icon={SiGmail}
+              iconClass="bg-red-500/10 text-red-600 dark:text-red-400"
+              label="Email"
+              value={personal.email}
+              href={emailHref}
+              action={<LuExternalLink aria-hidden="true" className="h-3.5 w-3.5 shrink-0 text-muted" />}
+            />
 
             <Row
               icon={FaGithub}

@@ -2,6 +2,7 @@ import { Link } from "react-router-dom";
 import { LuArrowLeft, LuShieldCheck, LuMail, LuLock } from "react-icons/lu";
 import Seo from "../components/Seo";
 import portfolioData from "../data/portfolioData";
+import { getEmailHref } from "../utils/links";
 
 export default function PrivacyPolicy() {
   const { personal } = portfolioData;
@@ -70,9 +71,9 @@ export default function PrivacyPolicy() {
           </section>
 
           <section>
-            <h2 className="text-xl font-bold text-ink mb-3">4. Data Storage & Security</h2>
+            <h2 className="text-xl font-bold text-ink mb-3">4. Data Handling &amp; Direct Communication</h2>
             <p>
-              Submissions are transmitted securely over HTTPS (TLS encryption) to a protected backend database with strict authentication, rate limiting, and input sanitization to prevent unauthorized access, cross-site scripting (XSS), and data leakage.
+              When you choose to reach out via the contact options, your message is sent directly through WhatsApp or your email provider to {personal.email}. This portfolio does not store your inquiries in a third-party tracking system or display submitted information publicly.
             </p>
           </section>
 
@@ -83,7 +84,7 @@ export default function PrivacyPolicy() {
             </p>
             <div className="card mt-4 p-4 flex items-center gap-3">
               <LuMail className="h-5 w-5 text-accent" />
-              <a href={`mailto:${personal.email}`} className="font-mono text-sm text-ink hover:text-accent font-semibold break-all">
+              <a href={getEmailHref(personal.email)} target="_blank" rel="noopener noreferrer" className="font-mono text-sm text-ink hover:text-accent font-semibold break-all">
                 {personal.email}
               </a>
             </div>

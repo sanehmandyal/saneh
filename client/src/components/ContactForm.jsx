@@ -1,8 +1,8 @@
 import { useState } from "react";
-import { LuCircleCheck, LuSend } from "react-icons/lu";
+import { LuCircleCheck, LuMail, LuPhone } from "react-icons/lu";
 import { FaWhatsapp } from "react-icons/fa6";
 import portfolioData from "../data/portfolioData";
-import { API_URL, isPlaceholder } from "../utils/links";
+import { getEmailHref } from "../utils/links";
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
@@ -21,11 +21,9 @@ const field =
 
 export default function ContactForm() {
   const { contact, personal } = portfolioData;
-  const [values, setValues] = useState({ name: "", email: "", projectType: "", message: "", website: "" });
-  const [lastSent, setLastSent] = useState(null);
+  const [values, setValues] = useState({ name: "", email: "", projectType: "", message: "" });
   const [errors, setErrors] = useState({});
-  const [status, setStatus] = useState("idle"); // idle | sending | success | error
-  const [serverError, setServerError] = useState("");
+  const [sentInfo, setSentInfo] = useState(null);
 
   const set = (k) => (e) => {
     const next = { ...values, [k]: e.target.value };
@@ -33,77 +31,93 @@ export default function ContactForm() {
     if (errors[k]) setErrors((p) => ({ ...p, [k]: validate(next)[k] }));
   };
 
-  const buildWhatsappHref = (data) => {
+  const buildMessageBody = (data) =>
+    [
+      `Hi Saneh,`,
+      ``,
+      `Name: ${data.name.trim()}`,
+      `Email: ${data.email.trim()}`,
+      `Project Type: ${data.projectType}`,
+      ``,
+      `Message:`,
+      data.message.trim(),
+    ].join("\n");
+
+  const getWhatsappUrl = (data) => {
     const digits = (personal.phone || "+919805340997").replace(/\D/g, "");
-    const text = `Hi Saneh, I'm ${data.name} (${data.email}).\nProject: ${data.projectType}\n\n${data.message}`;
-    return `https://wa.me/${digits}?text=${encodeURIComponent(text)}`;
+    return `https://wa.me/${digits}?text=${encodeURIComponent(buildMessageBody(data))}`;
   };
 
-  const onSubmit = async (e) => {
-    e.preventDefault();
+  const getMailUrl = (data) =>
+    getEmailHref(
+      personal.email,
+      `Project Inquiry: ${data.projectType} - ${data.name.trim()}`,
+      buildMessageBody(data)
+    );
+
+  const handleDirectSend = (channel) => {
     const errs = validate(values);
     setErrors(errs);
     if (Object.keys(errs).length) {
       document.getElementById(`cf-${Object.keys(errs)[0]}`)?.focus();
       return;
     }
-    setStatus("sending");
-    setServerError("");
-    try {
-      const res = await fetch(`${API_URL}/api/contact`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(values),
-      });
-      const data = await res.json().catch(() => ({}));
-      if (!res.ok) {
-        if (data.errors) setErrors(data.errors);
-        throw new Error(data.message || "Something went wrong.");
-      }
-      setLastSent({
-        name: values.name.trim(),
-        email: values.email.trim(),
-        projectType: values.projectType,
-        message: values.message.trim(),
-      });
-      setStatus("success");
-      setValues({ name: "", email: "", projectType: "", message: "", website: "" });
-    } catch (err) {
-      setServerError(err.message === "Failed to fetch" ? "Couldn't reach the server." : err.message);
-      setStatus("error");
-    }
+
+    const payload = { ...values };
+    const targetUrl = channel === "whatsapp" ? getWhatsappUrl(payload) : getMailUrl(payload);
+    window.open(targetUrl, "_blank", "noopener,noreferrer");
+
+    setSentInfo({ ...payload, channel });
+    setValues({ name: "", email: "", projectType: "", message: "" });
   };
 
-  if (status === "success") {
+  const onSubmit = (e) => {
+    e.preventDefault();
+    handleDirectSend("whatsapp");
+  };
+
+  if (sentInfo) {
     return (
       <div role="status" className="card grid place-items-center p-8 sm:p-10 text-center">
         <LuCircleCheck aria-hidden="true" className="h-12 w-12 text-accent" />
-        <h3 className="mt-4 text-xl font-bold">Message sent</h3>
+        <h3 className="mt-4 text-xl font-bold text-ink">
+          Opened in {sentInfo.channel === "whatsapp" ? "WhatsApp" : "Email"}
+        </h3>
         <p className="mt-2 max-w-md text-sm text-muted">
-          Thanks for reaching out - I&apos;ll get back to you soon.
+          Your message has been pre-filled so it reaches my phone and inbox directly. If the window did not open, use one of the direct links below:
         </p>
-        <div className="mt-6 flex flex-col gap-2.5 sm:flex-row sm:flex-wrap sm:justify-center">
-          {lastSent && (
-            <a
-              href={buildWhatsappHref(lastSent)}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn btn-primary btn-sm"
-            >
-              <FaWhatsapp aria-hidden="true" className="h-4 w-4" /> Also send on WhatsApp
+
+        <div className="mt-6 flex flex-col gap-2.5 w-full sm:w-auto sm:flex-row sm:flex-wrap sm:justify-center">
+          <a
+            href={getWhatsappUrl(sentInfo)}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="btn btn-primary btn-sm"
+          >
+            <FaWhatsapp aria-hidden="true" className="h-4 w-4" /> Open WhatsApp
+          </a>
+          <a
+            href={getMailUrl(sentInfo)}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="btn btn-outline btn-sm"
+          >
+            <LuMail aria-hidden="true" className="h-4 w-4" /> Open Email
+          </a>
+          {personal.phone && (
+            <a href={`tel:${personal.phone.replace(/\s/g, "")}`} className="btn btn-outline btn-sm">
+              <LuPhone aria-hidden="true" className="h-4 w-4" /> Call {personal.phone}
             </a>
           )}
-          <button
-            type="button"
-            className="btn btn-outline btn-sm"
-            onClick={() => {
-              setStatus("idle");
-              setLastSent(null);
-            }}
-          >
-            Send another message
-          </button>
         </div>
+
+        <button
+          type="button"
+          className="btn btn-ghost btn-sm mt-5"
+          onClick={() => setSentInfo(null)}
+        >
+          Write another message
+        </button>
       </div>
     );
   }
@@ -197,67 +211,18 @@ export default function ContactForm() {
         {err("message")}
       </div>
 
-      {/* Honeypot - hidden from people, bots fill it in */}
-      <div aria-hidden="true" className="absolute -left-[9999px] h-0 w-0 overflow-hidden">
-        <label>
-          Website
-          <input tabIndex={-1} autoComplete="off" value={values.website} onChange={set("website")} />
-        </label>
-      </div>
-
-      {status === "error" && (
-        <p
-          role="alert"
-          className="rounded-md border border-red-500/40 bg-red-500/10 px-4 py-3 text-sm text-red-600 dark:text-red-400"
+      <div className="flex flex-col gap-3 pt-1 sm:flex-row sm:flex-wrap">
+        <button type="submit" className="btn btn-primary w-full sm:w-auto">
+          <FaWhatsapp aria-hidden="true" className="h-4 w-4" /> Send on WhatsApp
+        </button>
+        <button
+          type="button"
+          onClick={() => handleDirectSend("email")}
+          className="btn btn-outline w-full sm:w-auto"
         >
-          {serverError}{" "}
-          {!isPlaceholder(personal.email) && (
-            <>
-              You can reach me directly via{" "}
-              <a
-                className="underline font-medium"
-                href={personal.gmailUrl || `mailto:${personal.email}`}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                Gmail ({personal.email})
-              </a>
-              {personal.whatsapp && (
-                <>
-                  {" "}or on{" "}
-                  <a
-                    className="underline font-medium"
-                    href={personal.whatsapp}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    WhatsApp
-                  </a>
-                </>
-              )}
-              {personal.phone && (
-                <>
-                  {" "}or call{" "}
-                  <a className="underline font-medium" href={`tel:${personal.phone.replace(/\s/g, "")}`}>
-                    {personal.phone}
-                  </a>
-                </>
-              )}
-              .
-            </>
-          )}
-        </p>
-      )}
-
-      <button type="submit" disabled={status === "sending"} className="btn btn-primary w-full sm:w-auto">
-        {status === "sending" ? (
-          "Sending..."
-        ) : (
-          <>
-            Send Message <LuSend aria-hidden="true" className="h-4 w-4" />
-          </>
-        )}
-      </button>
+          <LuMail aria-hidden="true" className="h-4 w-4" /> Send via Email
+        </button>
+      </div>
     </form>
   );
 }

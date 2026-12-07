@@ -2,6 +2,7 @@ import { Link } from "react-router-dom";
 import { LuArrowLeft, LuFileText, LuMail } from "react-icons/lu";
 import Seo from "../components/Seo";
 import portfolioData from "../data/portfolioData";
+import { getEmailHref } from "../utils/links";
 
 export default function Terms() {
   const { personal } = portfolioData;
@@ -71,7 +72,7 @@ export default function Terms() {
             </p>
             <div className="card mt-4 p-4 flex items-center gap-3">
               <LuMail className="h-5 w-5 text-accent" />
-              <a href={`mailto:${personal.email}`} className="font-mono text-sm text-ink hover:text-accent font-semibold break-all">
+              <a href={getEmailHref(personal.email)} target="_blank" rel="noopener noreferrer" className="font-mono text-sm text-ink hover:text-accent font-semibold break-all">
                 {personal.email}
               </a>
             </div>
