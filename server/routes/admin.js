@@ -104,4 +104,34 @@ router.delete("/messages/:id", verifyAdmin, async (req, res) => {
   }
 });
 
+// PATCH /api/admin/messages/:id/read (Protected)
+router.patch("/messages/:id/read", verifyAdmin, async (req, res) => {
+  try {
+    if (mongoose.connection.readyState !== 1) {
+      return res.status(503).json({ message: "Database not connected." });
+    }
+
+    const { id } = req.params;
+    if (!mongoose.Types.ObjectId.isValid(id)) {
+      return res.status(400).json({ message: "Invalid message ID." });
+    }
+
+    const read = typeof req.body?.read === "boolean" ? req.body.read : true;
+    const updated = await Contact.findByIdAndUpdate(
+      id,
+      { $set: { read } },
+      { new: true }
+    ).lean();
+
+    if (!updated) {
+      return res.status(404).json({ message: "Message not found." });
+    }
+
+    return res.json({ ok: true, message: updated });
+  } catch (err) {
+    console.error("[admin] error updating message:", err.message);
+    return res.status(500).json({ message: "Server error." });
+  }
+});
+
 export default router;

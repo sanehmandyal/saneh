@@ -2,6 +2,7 @@ import { Router } from "express";
 import rateLimit from "express-rate-limit";
 import mongoose from "mongoose";
 import Contact from "../models/Contact.js";
+import { sendInquiryNotifications } from "../utils/notify.js";
 
 const router = Router();
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
@@ -15,21 +16,12 @@ const contactLimiter = rateLimit({
   message: { message: "Too many messages sent. Please wait a few minutes before trying again." },
 });
 
-// Sanitize string to prevent XSS and NoSQL operator injection
+// Strip HTML tags and control characters while keeping plain text readable
 function sanitizeString(v, maxLen) {
   if (typeof v !== "string") return "";
   return v
-    .replace(/<[^>]*>?/gm, "") // Strip HTML tags
-    .replace(/[<>'"]/g, (c) => {
-      // Escape HTML special characters
-      switch (c) {
-        case "<": return "&lt;";
-        case ">": return "&gt;";
-        case "'": return "&#39;";
-        case '"': return "&quot;";
-        default: return c;
-      }
-    })
+    .replace(/<[^>]*>?/gm, "")
+    .replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g, "")
     .trim()
     .slice(0, maxLen);
 }
@@ -88,6 +80,12 @@ router.post("/", contactLimiter, async (req, res) => {
         projectType: cleanData.projectType,
       });
     }
+
+    // Fire phone/email notifications asynchronously without blocking response
+    sendInquiryNotifications(cleanData).catch((err) =>
+      console.error("[notify] unexpected error:", err.message)
+    );
+
     return res.status(201).json({ ok: true, message: "Thank you for reaching out!" });
   } catch (err) {
     console.error("[contact] error saving message:", err.message);
