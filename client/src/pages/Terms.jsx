@@ -7,7 +7,7 @@ export default function Terms() {
   const { personal } = portfolioData;
 
   return (
-    <main className="pt-28 pb-20 sm:pt-36">
+    <main className="pt-24 pb-16 sm:pt-28 sm:pb-20">
       <Seo
         title={`Terms and Conditions - ${personal.name}`}
         description={`Terms and Conditions of use for the personal developer portfolio of ${personal.name}.`}
@@ -71,7 +71,7 @@ export default function Terms() {
             </p>
             <div className="card mt-4 p-4 flex items-center gap-3">
               <LuMail className="h-5 w-5 text-accent" />
-              <a href={`mailto:${personal.email}`} className="font-mono text-sm text-ink hover:text-accent font-semibold">
+              <a href={`mailto:${personal.email}`} className="font-mono text-sm text-ink hover:text-accent font-semibold break-all">
                 {personal.email}
               </a>
             </div>

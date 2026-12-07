@@ -15,7 +15,7 @@ const validate = (v) => {
   return e;
 };
 
-const field = "w-full rounded-xl border bg-bg/60 px-4 py-3 text-sm text-ink placeholder:text-muted/70 transition focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/30";
+const field = "w-full rounded-md border bg-bg px-3.5 py-2.5 text-sm text-ink placeholder:text-muted/70 transition-colors focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/25";
 
 export default function ContactForm() {
   const { contact, personal } = portfolioData;
@@ -110,7 +110,7 @@ export default function ContactForm() {
       </div>
 
       {status === "error" && (
-        <p role="alert" className="rounded-xl border border-red-500/40 bg-red-500/10 px-4 py-3 text-sm text-red-500">
+        <p role="alert" className="rounded-md border border-red-500/40 bg-red-500/10 px-4 py-3 text-sm text-red-600 dark:text-red-400">
           {serverError}{" "}
           {!isPlaceholder(personal.email) && (
             <>

@@ -1,46 +1,36 @@
+import { LuGraduationCap, LuMapPin } from "react-icons/lu";
 import portfolioData from "../data/portfolioData";
-import Reveal from "../components/Reveal";
-import SectionHeading from "../components/SectionHeading";
 
 export default function About() {
   const { about, personal } = portfolioData;
   return (
     <section id="about" aria-labelledby="about-title" className="section-pad">
-      <div className="container-x grid items-center gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:gap-14">
-        <Reveal className="relative order-2 lg:order-1">
-          <div className="card overflow-hidden">
-            <img
-              src={personal.workspaceImage}
-              alt={`${personal.name}'s workspace illustration`}
-              loading="lazy"
-              decoding="async"
-              width="800"
-              height="600"
-              className="aspect-[4/3] w-full object-cover"
-            />
+      <div className="container-x grid gap-8 lg:grid-cols-12 lg:gap-12">
+        <div className="lg:col-span-4 min-w-0">
+          <h2 id="about-title" className="text-2xl font-bold tracking-tight sm:text-3xl">
+            {about.heading}
+          </h2>
+          <div className="mt-5 space-y-3 text-sm text-muted">
+            <p className="flex items-start gap-2.5">
+              <LuGraduationCap aria-hidden="true" className="mt-0.5 h-4 w-4 shrink-0 text-accent" />
+              <span>
+                <span className="block font-medium text-ink">{personal.degree}</span>
+                <span>{personal.college}</span>
+              </span>
+            </p>
+            <p className="flex items-start gap-2.5">
+              <LuMapPin aria-hidden="true" className="mt-0.5 h-4 w-4 shrink-0 text-accent" />
+              <span>{personal.location}</span>
+            </p>
           </div>
-        </Reveal>
+        </div>
 
-        <div className="order-1 lg:order-2">
-          <SectionHeading id="about-title" title={about.heading} />
-          <div className="-mt-6 space-y-4 text-base leading-relaxed text-muted sm:text-lg">
-            {about.paragraphs.map((p) => (
-              <p key={p}>{p}</p>
-            ))}
-          </div>
-          {about.list && (
-            <ul className="mt-6 grid grid-cols-2 gap-2 text-sm text-ink font-medium">
-              {about.list.map((item) => (
-                <li key={item} className="flex items-center gap-2">
-                  <span className="h-1.5 w-1.5 rounded-full bg-accent" />
-                  {item}
-                </li>
-              ))}
-            </ul>
-          )}
+        <div className="lg:col-span-8 min-w-0 space-y-4 text-base leading-relaxed text-muted sm:text-lg">
+          {about.paragraphs.map((p) => (
+            <p key={p}>{p}</p>
+          ))}
         </div>
       </div>
     </section>
   );
 }
-

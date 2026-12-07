@@ -1,5 +1,4 @@
 import { Suspense, lazy, useEffect } from "react";
-import { MotionConfig } from "framer-motion";
 import { Route, Routes, useLocation } from "react-router-dom";
 import useTheme from "./hooks/useTheme";
 import Navbar from "./components/Navbar";
@@ -29,7 +28,7 @@ function ScrollManager() {
 export default function App() {
   const { theme, toggle } = useTheme();
   return (
-    <MotionConfig reducedMotion="user">
+    <>
       <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-lg focus:bg-accent focus:px-4 focus:py-2 focus:text-accent-fg">
         Skip to content
       </a>
@@ -48,6 +47,6 @@ export default function App() {
       </div>
       <Footer />
       <FloatingWhatsApp />
-    </MotionConfig>
+    </>
   );
 }

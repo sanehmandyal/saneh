@@ -20,7 +20,7 @@ export default function SocialLinks({ className = "" }) {
         if (!Icon) return null;
         const ok = isRealLink(url);
         const isExternal = url.startsWith("http");
-        const cls = "grid h-10 w-10 place-items-center rounded-lg border border-line bg-surface/60 text-muted transition hover:-translate-y-0.5 hover:border-accent/60 hover:text-accent";
+        const cls = "grid h-10 w-10 place-items-center rounded-md border border-line bg-surface text-muted transition-colors hover:border-accent hover:text-accent";
         return (
           <li key={key}>
             {ok ? (
